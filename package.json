@@ -1,6 +1,6 @@
 {
   "name": "@hungnb94/jenkins-cli",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Jenkins CLI tool for viewing jobs, builds, and triggering builds from the terminal",
   "type": "module",
   "main": "./dist/index.js",
