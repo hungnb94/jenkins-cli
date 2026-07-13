@@ -182,7 +182,7 @@ export function createAuthCommand(): Command {
         console.log()
         console.log('  Username:   ' + userInfo.username)
         console.log('  Full name:  ' + (userInfo.fullName || chalk.dim('-')))
-        console.log('  URL:        ' + userInfo.absoluteUrl)
+        console.log('  URL:        ' + (userInfo.absoluteUrl || chalk.dim('-')))
       } catch (error) {
         spinner.fail(
           'Failed to fetch user info: ' + (error instanceof Error ? error.message : 'Unknown error')

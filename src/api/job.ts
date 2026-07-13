@@ -41,7 +41,9 @@ export function normalizeColorToStatus(
 }
 
 function toJob(data: JenkinsJobResponse): Job {
-  const isAnime = data.color.endsWith('_anime')
+  // Handle cases where color might be undefined (folder without builds, etc.)
+  const color = data.color ?? ''
+  const isAnime = color.endsWith('_anime')
   // For lastBuild status, prefer the explicit lastBuild result if present; fall back to lastCompletedBuild.
   const buildSource = data.lastBuild ?? data.lastCompletedBuild
   let resultStatus: Job['lastBuildStatus'] = null
@@ -50,7 +52,7 @@ function toJob(data: JenkinsJobResponse): Job {
   } else if (isAnime) {
     resultStatus = 'IN_PROGRESS'
   } else {
-    resultStatus = normalizeColorToStatus(data.color)
+    resultStatus = normalizeColorToStatus(color)
   }
   return {
     name: data.name,

@@ -17,11 +17,14 @@ type JenkinsWhoAmIResponse = {
 }
 
 function toUserInfo(data: JenkinsWhoAmIResponse): UserInfo {
+  // Jenkins sometimes returns "-" for fullName or null/undefined for absoluteUrl
+  const fullName = data.fullName && data.fullName !== '-' ? data.fullName : ''
+  const absoluteUrl = data.absoluteUrl && data.absoluteUrl !== '-' ? data.absoluteUrl : ''
   return {
     username: data.name,
-    fullName: data.fullName,
+    fullName,
     description: data.description ?? '',
-    absoluteUrl: data.absoluteUrl,
+    absoluteUrl,
   }
 }
 
